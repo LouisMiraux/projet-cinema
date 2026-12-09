@@ -1,0 +1,13 @@
+{
+  "name": "projet-cinema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
