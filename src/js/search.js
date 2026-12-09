@@ -2,6 +2,8 @@ const CLE_API = import.meta.env.VITE_OMDB_API_KEY;
 const DELAI = 300; // millisecondes entre la dernière lettre et l'appel à l'API
 
 const barreRecherche = document.getElementById("barre-recherche");
+const message = document.getElementById("message");
+const conteneurResultats = document.getElementById("resultats");
 
 let minuteur = null;
 
@@ -13,6 +15,39 @@ async function chercherFilms(titre, page = 1) {
   return donnees;
 }
 
+// Construit la carte d'un film : poster, titre et lien vers la page de détail
+function creerCarte(film) {
+  const lien = document.createElement("a");
+  lien.href = `movie.html?id=${film.imdbID}`;
+  lien.className = "carte-film";
+
+  if (film.Poster !== "N/A") {
+    const image = document.createElement("img");
+    image.src = film.Poster;
+    image.alt = `Affiche de ${film.Title}`;
+    lien.appendChild(image);
+  } else {
+    const absente = document.createElement("div");
+    absente.className = "affiche-absente";
+    absente.textContent = "Pas d'affiche";
+    lien.appendChild(absente);
+  }
+
+  const titre = document.createElement("p");
+  titre.textContent = film.Title;
+  lien.appendChild(titre);
+
+  return lien;
+}
+
+// Remplace les résultats affichés par une nouvelle liste de films
+function afficherResultats(films) {
+  conteneurResultats.replaceChildren();
+  films.forEach((film) => {
+    conteneurResultats.appendChild(creerCarte(film));
+  });
+}
+
 // Se déclenche à chaque lettre tapée, sans recharger la page
 barreRecherche.addEventListener("input", () => {
   // on annule l'attente précédente : on repart de zéro à chaque lettre
@@ -20,14 +55,40 @@ barreRecherche.addEventListener("input", () => {
 
   const titre = barreRecherche.value.trim();
 
-  // en dessous de 2 lettres, on ne cherche pas
+  // en dessous de 2 lettres, on vide tout et on ne cherche pas
   if (titre.length < 2) {
+    message.textContent = "";
+    conteneurResultats.replaceChildren();
     return;
   }
 
   // on attend 300 ms sans nouvelle lettre avant d'appeler l'API
   minuteur = setTimeout(async () => {
-    const donnees = await chercherFilms(titre);
-    console.log(donnees);
+    message.textContent = "Recherche en cours...";
+
+    try {
+      const donnees = await chercherFilms(titre);
+
+      // si l'utilisateur a continué à taper, cette réponse est périmée
+      if (titre !== barreRecherche.value.trim()) {
+        return;
+      }
+
+      if (donnees.Response === "True") {
+        message.textContent = "";
+        afficherResultats(donnees.Search);
+      } else {
+        conteneurResultats.replaceChildren();
+        if (donnees.Error === "Too many results.") {
+          message.textContent = "Trop de résultats, précise ta recherche.";
+        } else if (donnees.Error === "Movie not found!") {
+          message.textContent = `Aucun film trouvé pour « ${titre} ».`;
+        } else {
+          message.textContent = "Une erreur est survenue, réessaie.";
+        }
+      }
+    } catch (erreur) {
+      message.textContent = "Impossible de contacter le serveur.";
+    }
   }, DELAI);
 });
