@@ -13,7 +13,22 @@
       <a href="search.html">Recherche</a>
     </nav>
   </header>
-  <main></main>
+  <main>
+    <h1>Rechercher un film</h1>
+
+    <input
+      type="search"
+      id="barre-recherche"
+      placeholder="Tape le titre d'un film..."
+      autocomplete="off"
+    >
+
+    <p id="message"></p>
+
+    <div id="resultats"></div>
+
+    <button id="charger-plus" type="button" hidden>Charger plus</button>
+  </main>
   <script type="module" src="/src/js/search.js"></script>
 </body>
 </html>
