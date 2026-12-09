@@ -21,3 +21,13 @@ async function fetchOmdb(params) {
     }
     return data;
 }
+
+export async function searchMovies(titre, page = 1, annee) {
+    const params = { s: titre, type: "movie", page };
+
+    if (annee) {
+        params.y = annee;
+    }
+
+    return fetchOmdb(params);
+}
