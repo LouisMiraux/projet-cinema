@@ -31,3 +31,7 @@ export async function searchMovies(titre, page = 1, annee) {
 
     return fetchOmdb(params);
 }
+
+export async function getMovie(id) {
+    return fetchOmdb({ i: id, plot: "full" });
+}
