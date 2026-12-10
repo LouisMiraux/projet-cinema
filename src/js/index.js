@@ -10,10 +10,21 @@ const FILMS_TENDANCE = [
     "tt0816692",  // Interstellar
 ];
 
+const LONGUEUR_RESUME = 120;
+
 const conteneurFilms = document.getElementById("films");
 const message = document.getElementById("message");
 
-// Construit la carte d'un film : poster, titre et lien vers la page de détail
+// Raccourcit un texte sans couper un mot en deux et ajoute "..." à la fin
+function raccourcir(texte, longueurMax) {
+    if (texte.length <= longueurMax) {
+        return texte;
+    }
+    const coupe = texte.slice(0, longueurMax);
+    return coupe.slice(0, coupe.lastIndexOf(" ")) + "...";
+}
+
+// Construit la carte d'un film : poster, titre, résumé et lien vers la page de détail
 function creerCarte(film) {
     const carte = document.createElement("article");
     carte.className = "carte-film";
@@ -33,6 +44,13 @@ function creerCarte(film) {
     const titre = document.createElement("h2");
     titre.textContent = film.Title;
     carte.appendChild(titre);
+
+    if (film.Plot !== "N/A") {
+        const resume = document.createElement("p");
+        resume.className = "resume";
+        resume.textContent = raccourcir(film.Plot, LONGUEUR_RESUME);
+        carte.appendChild(resume);
+    }
 
     const lien = document.createElement("a");
     lien.href = `movie.html?id=${film.imdbID}`;
