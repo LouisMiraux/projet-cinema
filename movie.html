@@ -13,20 +13,15 @@
       <a href="search.html">Recherche</a>
     </nav>
   </header>
-  <main></main>
-  <script type="module" src="/src/js/movie.js"></script>
-</body>
-</html>
-
   <main>
     <a href="search.html">← Retour à la recherche</a>
 
-    <p id="message"></p>
+    <p id="message" aria-live="polite"></p>
 
     <article id="film" hidden>
       <h1 id="titre"></h1>
 
-      <img id="affiche" alt="">
+      <img id="affiche" alt="" hidden>
 
       <h2>Résumé</h2>
       <p id="resume"></p>
@@ -44,3 +39,6 @@
       <p id="dvd"></p>
     </article>
   </main>
+  <script type="module" src="/src/js/movie.js"></script>
+</body>
+</html>
