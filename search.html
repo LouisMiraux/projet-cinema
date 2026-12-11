@@ -20,12 +20,13 @@
       type="search"
       id="barre-recherche"
       placeholder="Tape le titre d'un film..."
+      aria-label="Titre du film"
       autocomplete="off"
     >
 
-    <p id="message"></p>
+    <p id="message" aria-live="polite"></p>
 
-    <div id="resultats"></div>
+    <div id="resultats" class="grille-films"></div>
 
     <button id="charger-plus" type="button" hidden>Charger plus</button>
   </main>
