@@ -33,6 +33,12 @@ function creerCarte(film) {
         const image = document.createElement("img");
         image.src = film.Poster;
         image.alt = `Affiche de ${film.Title}`;
+        image.addEventListener("error", function () {
+            const absente = document.createElement("div");
+            absente.className = "affiche-absente";
+            absente.textContent = "Pas d'affiche";
+            image.replaceWith(absente);
+        });
         carte.appendChild(image);
     } else {
         const absente = document.createElement("div");
