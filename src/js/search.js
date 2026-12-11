@@ -1,4 +1,5 @@
-const CLE_API = import.meta.env.VITE_OMDB_API_KEY;
+import { searchMovies } from "./api.js";
+
 const DELAI = 300; // millisecondes entre la dernière lettre et l'appel à l'API
 
 const barreRecherche = document.getElementById("barre-recherche");
@@ -14,37 +15,42 @@ let pageActuelle = 1;
 let totalResultats = 0;
 let nbAffiches = 0;
 
-// Appelle l'API OMDb pour un titre et une page donnés
-async function chercherFilms(titre, page = 1) {
-  const url = `https://www.omdbapi.com/?apikey=${CLE_API}&s=${encodeURIComponent(titre)}&page=${page}`;
-  const reponse = await fetch(url);
-  const donnees = await reponse.json();
-  return donnees;
+// Bloc affiché quand un film n'a pas d'affiche
+function creerAfficheAbsente() {
+  const absente = document.createElement("div");
+  absente.className = "affiche-absente";
+  absente.textContent = "Pas d'affiche";
+  return absente;
 }
 
 // Construit la carte d'un film : poster, titre et lien vers la page de détail
 function creerCarte(film) {
-  const lien = document.createElement("a");
-  lien.href = `movie.html?id=${film.imdbID}`;
-  lien.className = "carte-film";
+  const carte = document.createElement("article");
+  carte.className = "carte-film";
 
   if (film.Poster !== "N/A") {
     const image = document.createElement("img");
-    image.src = film.Poster;
     image.alt = `Affiche de ${film.Title}`;
-    lien.appendChild(image);
+    // si le lien de l'affiche est mort, on affiche le bloc de remplacement
+    image.addEventListener("error", () => {
+      image.replaceWith(creerAfficheAbsente());
+    });
+    image.src = film.Poster;
+    carte.appendChild(image);
   } else {
-    const absente = document.createElement("div");
-    absente.className = "affiche-absente";
-    absente.textContent = "Pas d'affiche";
-    lien.appendChild(absente);
+    carte.appendChild(creerAfficheAbsente());
   }
 
-  const titre = document.createElement("p");
+  const titre = document.createElement("h2");
   titre.textContent = film.Title;
-  lien.appendChild(titre);
+  carte.appendChild(titre);
 
-  return lien;
+  const lien = document.createElement("a");
+  lien.href = `movie.html?id=${encodeURIComponent(film.imdbID)}`;
+  lien.textContent = "En savoir plus";
+  carte.appendChild(lien);
+
+  return carte;
 }
 
 // Affiche des films : remplace la liste, ou l'ajoute à la suite si ajouter vaut true
@@ -72,6 +78,17 @@ function reinitialiser() {
   boutonChargerPlus.hidden = true;
 }
 
+// Traduit l'erreur renvoyée par api.js en message lisible
+function messageErreur(erreur, titre) {
+  if (erreur.message === "Too many results.") {
+    return "Trop de résultats, précise ta recherche.";
+  }
+  if (erreur.message === "Movie not found!") {
+    return `Aucun film trouvé pour « ${titre} ».`;
+  }
+  return "Une erreur est survenue, réessaie.";
+}
+
 // Se déclenche à chaque lettre tapée, sans recharger la page
 barreRecherche.addEventListener("input", () => {
   // on annule l'attente précédente : on repart de zéro à chaque lettre
@@ -94,56 +111,52 @@ barreRecherche.addEventListener("input", () => {
     message.textContent = "Recherche en cours...";
 
     try {
-      const donnees = await chercherFilms(titre);
+      const donnees = await searchMovies(titre, 1);
 
       // si l'utilisateur a continué à taper, cette réponse est périmée
       if (titre !== barreRecherche.value.trim()) {
         return;
       }
 
-      if (donnees.Response === "True") {
-        message.textContent = "";
-        titreActuel = titre;
-        pageActuelle = 1;
-        totalResultats = Number(donnees.totalResults);
-        nbAffiches = donnees.Search.length;
-        afficherResultats(donnees.Search);
-        mettreAJourBouton();
-      } else {
-        reinitialiser();
-        if (donnees.Error === "Too many results.") {
-          message.textContent = "Trop de résultats, précise ta recherche.";
-        } else if (donnees.Error === "Movie not found!") {
-          message.textContent = `Aucun film trouvé pour « ${titre} ».`;
-        } else {
-          message.textContent = "Une erreur est survenue, réessaie.";
-        }
-      }
+      message.textContent = "";
+      titreActuel = titre;
+      pageActuelle = 1;
+      totalResultats = Number(donnees.totalResults);
+      nbAffiches = donnees.Search.length;
+      afficherResultats(donnees.Search);
+      mettreAJourBouton();
     } catch (erreur) {
-      message.textContent = "Impossible de contacter le serveur.";
+      if (titre !== barreRecherche.value.trim()) {
+        return;
+      }
+      reinitialiser();
+      message.textContent = messageErreur(erreur, titre);
     }
   }, DELAI);
 });
 
 // Clic sur « Charger plus » : on demande la page suivante et on l'ajoute
 boutonChargerPlus.addEventListener("click", async () => {
+  const titreDemande = titreActuel;
+
   // on bloque le bouton pour éviter les doubles clics
   boutonChargerPlus.disabled = true;
   boutonChargerPlus.textContent = "Chargement...";
 
   try {
-    const donnees = await chercherFilms(titreActuel, pageActuelle + 1);
+    const donnees = await searchMovies(titreDemande, pageActuelle + 1);
 
-    if (donnees.Response === "True") {
-      pageActuelle += 1;
-      nbAffiches += donnees.Search.length;
-      afficherResultats(donnees.Search, true);
-      mettreAJourBouton();
-    } else {
-      message.textContent = "Impossible de charger plus de résultats.";
+    // la recherche a changé pendant le chargement : on ignore cette page
+    if (titreDemande !== titreActuel) {
+      return;
     }
+
+    pageActuelle += 1;
+    nbAffiches += donnees.Search.length;
+    afficherResultats(donnees.Search, true);
+    mettreAJourBouton();
   } catch (erreur) {
-    message.textContent = "Impossible de contacter le serveur.";
+    message.textContent = "Impossible de charger plus de résultats.";
   } finally {
     boutonChargerPlus.disabled = false;
     boutonChargerPlus.textContent = "Charger plus";
