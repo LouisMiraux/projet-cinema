@@ -1,4 +1,4 @@
-import { getMovie } from "./api.js";
+import { getMovie, searchMovies } from "./api.js";
 
 // Identifiants IMDb des films mis en avant sur la page d'accueil
 const FILMS_TENDANCE = [
@@ -77,3 +77,35 @@ async function afficherFilmsTendance() {
 }
 
 afficherFilmsTendance();
+
+const boutonChargerPlus = document.getElementById("charger-plus");
+let page = 1;
+let nbFilms2024 = 0;
+
+async function chargerFilms2024() {
+    boutonChargerPlus.disabled = true;
+    message.textContent = "Chargement des films...";
+
+    try {
+        const resultat = await searchMovies("love", page, 2024);
+
+        for (let i = 0; i < resultat.Search.length; i++) {
+            const film = await getMovie(resultat.Search[i].imdbID);
+            conteneurFilms.appendChild(creerCarte(film));
+            nbFilms2024 = nbFilms2024 + 1;
+        }
+
+        message.textContent = "";
+        page = page + 1;
+
+        if (nbFilms2024 >= resultat.totalResults) {
+            boutonChargerPlus.hidden = true;
+        }
+    } catch (erreur) {
+        message.textContent = "Impossible de charger plus de films.";
+    }
+
+    boutonChargerPlus.disabled = false;
+}
+
+boutonChargerPlus.addEventListener("click", chargerFilms2024);
