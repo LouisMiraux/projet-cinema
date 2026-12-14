@@ -1,181 +1,146 @@
 body {
   margin: 0;
-  font-family: sans-serif;
-  background-color: #141414;
-  color: #eeeeee;
+  background-color: #fdf6e3;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
-[hidden] {
-  display: none;
-}
-
+/* le haut de la page */
 header {
-  background-color: #000000;
+  background-color: #5dade2;
   padding: 15px 30px;
-  border-bottom: 3px solid #e50914;
 }
 
 nav a {
-  color: #ffffff;
+  background-color: #d7bdf2;
+  color: black;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 22px;
   text-decoration: none;
-  font-weight: bold;
-  margin-right: 20px;
+  padding: 5px 15px;
+  margin-right: 10px;
+  border: 2px solid black;
 }
 
 nav a:hover {
-  color: #e50914;
+  background-color: white;
 }
 
 main {
-  max-width: 1100px;
-  margin: 0 auto;
+  width: 1100px;
+  margin: auto;
   padding: 20px;
 }
 
 h1 {
-  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 60px;
+  font-weight: normal;
+  color: #5dade2;
 }
 
-#message {
-  color: #aaaaaa;
-  font-style: italic;
+main a {
+  color: #5dade2;
+  font-weight: bold;
 }
 
+/* la liste des films */
 .grille-films {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 30px;
 }
 
+/* un film = un ticket de cinéma */
 .carte-film {
-  background-color: #222222;
-  border-radius: 8px;
+  background-color: white;
+  border: 3px solid #5dade2;
   padding: 10px;
-  display: flex;
-  flex-direction: column;
 }
 
 .carte-film:hover {
-  background-color: #2e2e2e;
+  transform: scale(1.05);
 }
 
+/* toutes les affiches ont la même hauteur pour que les textes soient alignés */
 .carte-film img {
+  display: block;
   width: 100%;
-  height: 300px;
+  height: 335px;
   object-fit: cover;
-  border-radius: 5px;
 }
 
 .affiche-absente {
-  height: 300px;
-  background-color: #333333;
-  color: #888888;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 335px;
+  line-height: 335px;
+  background-color: #d7bdf2;
+  text-align: center;
 }
 
 .carte-film h2 {
-  font-size: 18px;
-  margin: 10px 0 5px 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 26px;
+  font-weight: normal;
 }
 
 .resume {
   font-size: 14px;
-  color: #bbbbbb;
+  color: gray;
 }
 
 .carte-film a {
-  margin-top: auto;
-  color: #e50914;
-  font-weight: bold;
+  display: block;
+  background-color: #5dade2;
+  color: black;
+  text-align: center;
   text-decoration: none;
+  padding: 8px;
 }
 
 .carte-film a:hover {
-  text-decoration: underline;
+  background-color: #2e86c1;
+  color: white;
 }
 
+/* les boutons */
 button {
-  margin: 30px auto;
-  padding: 12px 25px;
-  background-color: #e50914;
-  color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
+  margin-top: 40px;
+  background-color: #d7bdf2;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 24px;
+  padding: 10px 30px;
+  border: 3px solid black;
   cursor: pointer;
 }
 
 button:hover {
-  background-color: #b20710;
+  background-color: #5dade2;
 }
 
-button:disabled {
-  background-color: #555555;
-  cursor: wait;
-}
-
-#charger-plus {
-  display: block;
-}
-
-#charger-plus[hidden] {
-  display: none;
-}
-
+/* la barre de recherche */
 #barre-recherche {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  font-size: 18px;
-  border: 2px solid #444444;
-  border-radius: 5px;
-  background-color: #222222;
-  color: #ffffff;
-}
-
-#barre-recherche:focus {
-  border-color: #e50914;
-  outline: none;
-}
-
-main > a {
-  color: #aaaaaa;
-  text-decoration: none;
-}
-
-main > a:hover {
-  color: #ffffff;
-}
-
-#film {
-  max-width: 700px;
-  margin: 20px auto;
-}
-
-#affiche {
-  display: block;
-  max-width: 300px;
-  border-radius: 8px;
+  width: 90%;
+  font-size: 20px;
+  padding: 15px;
+  border: 3px solid black;
   margin-bottom: 20px;
 }
 
-#affiche[hidden] {
-  display: none;
+/* la page d'un film */
+#film {
+  background-color: white;
+  border: 3px solid #5dade2;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+#affiche {
+  width: 280px;
 }
 
 #film h2 {
-  color: #e50914;
-  font-size: 20px;
-  margin-bottom: 5px;
-}
-
-#film p {
-  line-height: 1.5;
-}
-
-#notes {
-  padding-left: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 30px;
+  font-weight: normal;
+  color: #5dade2;
+  border-bottom: 2px solid #d7bdf2;
 }

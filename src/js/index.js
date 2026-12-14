@@ -2,12 +2,18 @@ import { getMovie, searchMovies } from "./api.js";
 
 // Identifiants IMDb des films mis en avant sur la page d'accueil
 const FILMS_TENDANCE = [
-    "tt15239678", // Dune : Deuxième partie
-    "tt15398776", // Oppenheimer
+    "tt0120737",  // Le Seigneur des anneaux : La Communauté de l'anneau
+    "tt0167261",  // Le Seigneur des anneaux : Les Deux Tours
+    "tt0167260",  // Le Seigneur des anneaux : Le Retour du roi
+    "tt0076759",  // Star Wars : Un nouvel espoir
+    "tt0080684",  // Star Wars : L'Empire contre-attaque
+    "tt0133093",  // Matrix
+    "tt0088763",  // Retour vers le futur
+    "tt0083658",  // Blade Runner
+    "tt0103064",  // Terminator 2 : Le Jugement dernier
+    "tt0107290",  // Jurassic Park
+    "tt0087332",  // S.O.S. Fantômes
     "tt9362722",  // Spider-Man : Across the Spider-Verse
-    "tt1517268",  // Barbie
-    "tt1375666",  // Inception
-    "tt0816692",  // Interstellar
 ];
 
 const LONGUEUR_RESUME = 120;
