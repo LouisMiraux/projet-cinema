@@ -27,21 +27,6 @@ function valeurOuDefaut(valeur, defaut) {
   return valeur;
 }
 
-// Transforme "21 Sep 1999" (ou "1999-09-21") en "21/09/1999"
-function formaterDateFr(texte) {
-  const anglais = /^(\d{1,2}) (\w{3}) (\d{4})$/.exec(texte);
-  if (anglais && MOIS[anglais[2]]) {
-    return `${anglais[1].padStart(2, "0")}/${MOIS[anglais[2]]}/${anglais[3]}`;
-  }
-
-  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texte);
-  if (iso) {
-    return `${iso[3]}/${iso[2]}/${iso[1]}`;
-  }
-
-  return texte;
-}
-
 // Affiche la liste des notes (IMDb, Rotten Tomatoes, Metacritic...)
 function afficherNotes(notes) {
   listeNotes.replaceChildren();
