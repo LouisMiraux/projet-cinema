@@ -21,7 +21,6 @@ const LONGUEUR_RESUME = 120;
 const conteneurFilms = document.getElementById("films");
 const message = document.getElementById("message");
 
-// Raccourcit un texte sans couper un mot en deux et ajoute "..." à la fin
 function raccourcir(texte, longueurMax) {
     if (texte.length <= longueurMax) {
         return texte;
@@ -30,7 +29,6 @@ function raccourcir(texte, longueurMax) {
     return coupe.slice(0, coupe.lastIndexOf(" ")) + "...";
 }
 
-// Construit la carte d'un film : poster, titre, résumé et lien vers la page de détail
 function creerCarte(film) {
     const carte = document.createElement("article");
     carte.className = "carte-film";
@@ -72,7 +70,6 @@ function creerCarte(film) {
     return carte;
 }
 
-// Charge les films tendance et les ajoute à la page
 async function afficherFilmsTendance() {
     message.textContent = "Chargement des films...";
 
